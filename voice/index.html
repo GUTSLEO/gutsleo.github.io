@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 配音安裝教學｜GUTS LEO</title>
+<meta name="description" content="免費、開源、在自己電腦跑的 AI 配音 BreezeCast：一張圖交給 AI 幫你裝，或照步驟自己裝。">
+<meta property="og:title" content="AI 配音安裝教學｜GUTS LEO">
+<meta property="og:description" content="免費、開源、在自己電腦跑的 AI 配音。把這頁丟給你的 AI，它會帶你裝好。">
+<meta property="og:image" content="https://gutsleo.github.io/voice/ai-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Noto+Sans+TC:wght@500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main class="wrap">
+
+  <header class="bar">
+    <a href="../"><img src="../assets/logo.png" alt="GUTS LEO" width="132" height="38"></a>
+    <span class="tag">Guide 01 · Voice</span>
+  </header>
+
+  <section class="hero">
+    <div class="rec"><i></i>REC 00:01 · BREEZECAST v0.1.2</div>
+    <h1>在自己電腦跑的<br><em>AI 配音</em>，免費</h1>
+    <p class="lede">影片裡那幾種「聽不出是 AI」的聲音，用的就是這個開源工具 BreezeCast。文字和聲音都留在你的電腦，不用上傳、不用註冊。</p>
+    <div class="pills">
+      <span class="pill">開源免費</span>
+      <span class="pill">離線執行</span>
+      <span class="pill">Windows · Mac</span>
+      <span class="pill warn">模型限非商業使用</span>
+    </div>
+  </section>
+
+  <section class="ai" aria-labelledby="ai-h">
+    <span class="kicker">最快的方法</span>
+    <h2 id="ai-h">把這張圖丟給你的 AI，它會帶你裝好</h2>
+    <div class="ai-grid">
+      <figure>
+        <img src="ai-card.png" alt="給 AI 的安裝指令卡" width="1080" height="1350">
+        <figcaption>長按圖片存起來，傳給 Claude 或 ChatGPT</figcaption>
+      </figure>
+      <div style="display:grid;gap:14px;min-width:0">
+        <p class="muted">不想看圖？直接複製下面這段文字貼給 AI 也一樣。用 <strong>Claude Code</strong> 的話，它會自己幫你下載、安裝；用一般聊天的 AI，它會一步一步告訴你要點哪裡。</p>
+        <pre class="prompt" id="prompt">請幫我在這台電腦安裝 BreezeCast（開源 AI 配音工具：https://github.com/linyqh/BreezeCast）。
+
+1. 先確認我的電腦：Windows 10/11 64 位元，或 Apple M 系列晶片的 Mac（macOS 14 以上）；記憶體建議 16GB；硬碟至少留 8GB；Windows 最好有獨立顯示卡。
+2. 到 Releases 下載最新版：Windows 下載「x64-setup.exe」，Mac 下載「.dmg」，帶我安裝。Windows 如果跳出藍色的 SmartScreen 警告，教我按「其他資訊 → 仍要執行」。
+3. 打開後，在左邊選單找「模型與引擎」，下載 Q8_0 模型（約 5.1GB），等到顯示「引擎就緒」。
+4. 教我用「即時語音」或「聲音設計」產生第一句台灣口音的配音。
+
+請用繁體中文、白話一步一步說，每一步等我回報畫面再繼續。</pre>
+        <div class="btn-row">
+          <button class="btn" id="copy" type="button">複製給 AI 的指令</button>
+          <span class="copied" id="copied" hidden>已複製，貼給你的 AI 就好</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="req-h">
+    <span class="kicker">開始前</span>
+    <h2 id="req-h">你的電腦跑得動嗎</h2>
+    <div class="table-scroll">
+      <table class="specs">
+        <tr><th>系統</th><td>Windows 10（1903 以後）／ Windows 11，64 位元<br>Mac：Apple M1 以上晶片，macOS 14 以上</td></tr>
+        <tr><th>顯示卡</th><td>Windows 有 NVIDIA／AMD／Intel 顯卡最好（建議 6GB 顯示記憶體）；沒有也能跑，只是慢很多</td></tr>
+        <tr><th>記憶體</th><td>建議 16GB 以上</td></tr>
+        <tr><th>硬碟</th><td>模型一個 3.8–7.3GB，推薦的 Q8_0 是 5.1GB</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="steps-h">
+    <span class="kicker">自己動手</span>
+    <h2 id="steps-h">四個步驟裝好</h2>
+    <ol class="steps">
+      <li>
+        <h3>下載安裝檔</h3>
+        <div class="body">
+          <p>到 <a href="https://github.com/linyqh/BreezeCast/releases/latest" target="_blank" rel="noopener">BreezeCast 下載頁</a>，在 Assets 底下點：</p>
+          <p>Windows → <code>BreezeCast_…_x64-setup.exe</code><br>Mac → <code>BreezeCast_…_aarch64.dmg</code></p>
+        </div>
+      </li>
+      <li>
+        <h3>安裝</h3>
+        <div class="body">
+          <p>Windows 雙擊 exe 一路下一步。Mac 打開 dmg，把 BreezeCast 拖進「應用程式」。</p>
+          <p class="note"><strong>Windows 跳出藍色警告視窗？</strong> 這個安裝檔沒有付費簽章，所以 Windows 會擋一下。按「其他資訊」→「仍要執行」就可以。</p>
+        </div>
+      </li>
+      <li>
+        <h3>下載聲音模型</h3>
+        <div class="body">
+          <p>第一次打開，點左邊選單的「模型与引擎」（介面是簡體中文或英文），下載 <strong>Q8_0</strong>。檔案約 5.1GB，網路慢要等一陣子，中斷了會接著下載。</p>
+          <p>看到「引擎就绪」就可以用了。</p>
+        </div>
+      </li>
+      <li>
+        <h3>產生第一句配音</h3>
+        <div class="body">
+          <p>到「即時語音」打一句話就能聽。想要特定的聲音，到「聲音設計」用一句話描述，例如：<em>「三十歲台灣男生，聲音低沉、講話輕鬆帶點笑意」</em>，它會給你幾個候選，挑喜歡的存起來。</p>
+          <p>句子裡加 <code>[笑]</code>、<code>[叹气]</code>，它會真的笑、真的嘆氣。</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <span class="kicker">常見問題</span>
+    <h2 id="faq-h">卡住的時候</h2>
+    <div>
+      <details><summary>產生一句要等很久</summary><p>大多是電腦沒有獨立顯示卡，只能用 CPU 跑。可以改下載比較小的 Q4_0 模型（3.8GB），會快一點。</p></details>
+      <details><summary>可以拿來接案、做商業影片嗎</summary><p>不行。程式本身是 Apache-2.0 開源授權，但聲音模型 BreezeTTS 2 限非商業使用。自己玩、做個人內容可以；幫客戶做廣告要換有商用授權的工具。</p></details>
+      <details><summary>Windows 只能匯出 WAV，不能匯出 M4A</summary><p>你的 Windows 可能是 N 版，要先到 Windows 設定安裝「媒體功能套件（Media Feature Pack）」。</p></details>
+      <details><summary>我用 Claude Code，可以讓它直接幫我配音嗎</summary><p>可以。BreezeCast 內建給 AI 用的介面，在設定裡一鍵安裝 Skill，之後跟 Claude Code 說「幫我把這段稿配成旁白」，它會自己操作。</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="line-cta">更多「一句話叫 AI 幫你做事」的指令，加 LINE <a href="https://line.me/R/ti/p/@531igtaq" target="_blank" rel="noopener">GUTS LEO</a>，或追蹤 IG <a href="https://www.instagram.com/guts_leo/" target="_blank" rel="noopener">@guts_leo</a></div>
+    <div>工具作者：<a href="https://github.com/linyqh/BreezeCast" target="_blank" rel="noopener">linyqh/BreezeCast</a>。本頁為個人分享，與作者無合作關係。資料整理於 2026 年 11 月。</div>
+  </footer>
+</main>
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var text = document.getElementById('prompt').innerText, ok = document.getElementById('copied');
+  function done() { ok.hidden = false; setTimeout(function () { ok.hidden = true; }, 3000); }
+  function fallback() { var r = document.createRange(); r.selectNodeContents(document.getElementById('prompt')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); done(); } catch (e) {} }
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+});
+</script>
+</body>
+</html>
