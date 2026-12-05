@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>用自己的車燈做 3D 聖誕樹｜GUTS LEO</title>
+<meta name="description" content="把技能包丟給你的 AI，用你自己車子的頭燈或尾燈，做一支會發光的 3D 聖誕樹短片。">
+<meta property="og:title" content="用自己的車燈做 3D 聖誕樹｜GUTS LEO">
+<meta property="og:description" content="技能包丟給你的 AI，給它車燈照片和整台車照片，它幫你做完。">
+<meta property="og:image" content="https://gutsleo.github.io/xmas-tree/tail.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Noto+Sans+TC:wght@500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
+.ba figure{margin:0}
+.ba img{width:100%;height:auto;display:block;border-radius:12px}
+.ba figcaption{text-align:center;font-size:13px;opacity:.7;margin-top:6px}
+.prompt{max-height:340px;overflow:auto;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="bar">
+    <a href="../"><img src="../assets/logo.png" alt="GUTS LEO" width="132" height="38"></a>
+    <span class="tag">Guide 03 · Xmas Tree</span>
+  </header>
+
+  <section class="hero">
+    <div class="rec"><i></i>REC 00:18 · 49 顆車燈</div>
+    <h1>用<em>你自己的車燈</em><br>做一棵 3D 聖誕樹</h1>
+    <p class="lede">影片裡那兩棵樹，是我用 M4 的頭燈和尾燈做的。下面的技能包丟給你的 AI，它會用你的車幫你做一棵。</p>
+    <div class="ba">
+      <figure><img src="head.jpg" alt="頭燈聖誕樹" width="720" height="1280" loading="lazy"><figcaption>頭燈樹</figcaption></figure>
+      <figure><img src="tail.jpg" alt="尾燈聖誕樹" width="720" height="1280" loading="lazy"><figcaption>尾燈樹</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="ai" aria-labelledby="ai-h">
+    <span class="kicker">三個步驟</span>
+    <h2 id="ai-h">把技能包交給你的 AI</h2>
+    <ol class="steps">
+      <li><h3>下載技能包，或複製下面整段</h3><div class="body"><p><a href="car-light-xmas-tree.zip" download>下載技能包（zip）</a>，或按下面按鈕複製全部。</p></div></li>
+      <li><h3>丟給你的 AI</h3><div class="body"><p>Claude Code 最好（它能自己寫程式、輸出影片）；ChatGPT、Gemini 也能帶你一步步做。跟它說：「照這個技能，用我的車幫我做車燈聖誕樹」。</p></div></li>
+      <li><h3>給它三樣東西</h3><div class="body"><p>車燈照片（頭燈或尾燈）、整台車照片（車頭或車尾）、你的 logo（沒有也可以）。音效它會自己上網找免費的，再讓你挑。</p></div></li>
+    </ol>
+    <pre class="prompt" id="prompt"></pre>
+    <div class="btn-row">
+      <button class="btn" id="copy" type="button">複製整份技能</button>
+      <span class="copied" id="copied" hidden>已複製，貼給你的 AI 就好</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <span class="kicker">常見問題</span>
+    <h2 id="faq-h">卡住的時候</h2>
+    <div>
+      <details><summary>背景牆一直是黑的</summary><p>跟 AI 說「圖片要先全部載完，才開始畫 3D」，技能包第 5 段有寫解法。</p></details>
+      <details><summary>車子被樹擋住／車太大</summary><p>不要直接放大背景圖，請 ChatGPT「往外擴圖、鏡頭拉遠」，車只佔畫面寬度三分之一左右。</p></details>
+      <details><summary>發到平台被標「AI 生成」</summary><p>如果是剪映匯出的，檔案裡會記錄你用了 AI 功能。請你的 AI 用 ffmpeg 把影片的附加資料清掉再發（畫面聲音不變）。</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="line-cta">做好發 IG 記得標註 <a href="https://www.instagram.com/guts_leo/" target="_blank" rel="noopener">@guts_leo</a>，我會分享你的樹 🎄　更多教學加 LINE <a href="https://line.me/R/ti/p/@531igtaq" target="_blank" rel="noopener">GUTS LEO</a></div>
+    <div>個人分享的創作玩法，非官方作品，與 BMW 無關。資料整理於 2026 年 12 月。</div>
+  </footer>
+</main>
+<script>
+fetch('SKILL.md').then(function (r) { return r.text(); }).then(function (t) { document.getElementById('prompt').textContent = t; });
+document.getElementById('copy').addEventListener('click', function () {
+  var text = document.getElementById('prompt').textContent, ok = document.getElementById('copied');
+  function done() { ok.hidden = false; setTimeout(function () { ok.hidden = true; }, 3000); }
+  function fallback() { var r = document.createRange(); r.selectNodeContents(document.getElementById('prompt')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); done(); } catch (e) {} }
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+});
+</script>
+</body>
+</html>
